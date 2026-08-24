@@ -1,31 +1,30 @@
 /* ==========================================================================
-   Folio STUDIO — Next-Gen Resume to Portfolio Builder
-   Optimized Navbar & Enhanced Prompt Area Stylesheet
+   Folio STUDIO — Reverted Layout with Expanded AI Prompt & ATS PDF Support
    Author: Sarthak Gaur (GLA University | GitHub: Placement-Milegi)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
 
 :root {
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'Fira Code', monospace;
 
-  --bg-page: #f4fbf7;
+  /* Color Palette */
+  --bg-page: #f8fafc;
   --bg-card: #ffffff;
-  --bg-panel: #f8fafc;
-  --border-light: #d1fae5;
+  --bg-panel: #f1f5f9;
   --border-card: #e2e8f0;
 
   --text-dark: #0f172a;
   --text-slate: #334155;
   --text-muted: #64748b;
 
-  --emerald-600: #059669;
-  --emerald-700: #047857;
-  --emerald-50: #ecfdf5;
-  --emerald-100: #d1fae5;
-  --emerald-glow: rgba(5, 150, 105, 0.15);
+  --emerald-primary: #059669;
+  --emerald-dark: #047857;
+  --emerald-light: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --emerald-glow: rgba(5, 150, 105, 0.18);
 }
 
 * {
@@ -50,40 +49,40 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(244, 251, 247, 0.5);
+  background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--emerald-600);
+  background: var(--emerald-primary);
   border-radius: 9999px;
 }
 
-/* 1. OPTIMIZED NAVBAR HEADER */
+/* 1. TOP NAVBAR HEADER */
 .folio-navbar {
   background-color: #ffffff;
   border-bottom: 1px solid var(--border-card);
-  padding: 0.75rem 1.75rem;
+  padding: 0 24px;
   height: 64px;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 }
 
 .folio-brand-logo {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   background: linear-gradient(135deg, #059669, #047857);
-  border-radius: 10px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-size: 16px;
-  box-shadow: 0 4px 12px var(--emerald-glow);
+  font-size: 15px;
+  box-shadow: 0 3px 8px var(--emerald-glow);
 }
 
 .folio-brand-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-dark);
   letter-spacing: -0.02em;
@@ -92,10 +91,10 @@ body {
 .folio-brand-badge {
   font-size: 9px;
   font-weight: 800;
-  background-color: var(--emerald-50);
-  color: var(--emerald-600);
-  border: 1px solid var(--emerald-100);
-  padding: 1px 6px;
+  background-color: var(--emerald-light);
+  color: var(--emerald-primary);
+  border: 1px solid var(--emerald-border);
+  padding: 2px 6px;
   border-radius: 4px;
   text-transform: uppercase;
 }
@@ -106,44 +105,44 @@ body {
   align-items: center;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-card);
-  padding: 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 10px;
 }
 
 .step-pill-btn {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.775rem;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 12.5px;
   font-weight: 600;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .step-pill-btn:hover {
-  color: var(--emerald-600);
+  color: var(--emerald-primary);
 }
 
 .step-pill-active {
   background-color: #ffffff;
-  color: var(--emerald-600) !important;
-  border: 1px solid var(--emerald-100);
+  color: var(--emerald-primary) !important;
+  border: 1px solid var(--emerald-border);
   box-shadow: 0 2px 6px var(--emerald-glow);
 }
 
-/* Workspace Grid */
+/* 2. WORKSPACE GRID & LAYOUT */
 .folio-workspace {
   display: grid;
-  grid-template-columns: 500px 1fr;
-  gap: 1.25rem;
-  padding: 1.25rem;
+  grid-template-columns: 530px 1fr;
+  gap: 24px;
+  padding: 24px;
   flex: 1;
-  max-width: 1600px;
+  max-width: 1650px;
   margin: 0 auto;
   width: 100%;
 }
@@ -151,30 +150,36 @@ body {
 @media (max-width: 1100px) {
   .folio-workspace {
     grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
   }
 }
 
-/* 2. OPTIMIZED PROMPT & INPUT AREA */
+/* 3. MAIN FORM CONTAINER & TABS DESIGN */
 .studio-input-card {
   background-color: #ffffff;
   border: 1px solid var(--border-card);
-  border-radius: 18px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   overflow: hidden;
+  height: fit-content;
 }
 
+/* Unified 3-Tab Header Bar */
 .upload-tab-headers {
   display: flex;
   border-bottom: 1px solid var(--border-card);
-  background-color: var(--bg-panel);
+  background-color: #f8fafc;
+  height: 48px;
 }
 
 .upload-tab-btn {
   flex: 1;
-  padding: 0.85rem 0.75rem;
-  font-size: 0.8rem;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 13px;
   font-weight: 700;
   border: none;
   background: transparent;
@@ -182,137 +187,159 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 6px;
   cursor: pointer;
   border-bottom: 3px solid transparent;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
+  outline: none !important;
+}
+
+.upload-tab-btn:hover {
+  color: var(--emerald-primary);
+  background-color: rgba(5, 150, 105, 0.04);
 }
 
 .upload-tab-active {
-  background-color: #ffffff;
-  color: var(--emerald-600) !important;
-  border-bottom-color: var(--emerald-600) !important;
+  background-color: #ffffff !important;
+  color: var(--emerald-primary) !important;
+  border-bottom: 3px solid var(--emerald-primary) !important;
 }
 
-/* Dropzone Styling */
+/* Card Body Spacing System */
+.card-body-spaced {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Dropzone Box */
 .dropzone-box {
-  border: 2px dashed #a7f3d0;
-  background-color: var(--bg-page);
+  border: 2px dashed var(--emerald-border);
+  background-color: var(--emerald-light);
   border-radius: 14px;
-  padding: 2.25rem 1.5rem;
+  padding: 40px 24px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin: 1.25rem;
 }
 
 .dropzone-box:hover,
 .dropzone-dragover {
-  border-color: var(--emerald-600);
-  background-color: var(--emerald-50);
+  border-color: var(--emerald-primary);
+  background-color: #ecfdf5;
   box-shadow: 0 0 0 4px var(--emerald-glow);
 }
 
 .dropzone-icon-wrapper {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   background-color: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #a7f3d0;
+  border-radius: 14px;
+  border: 1px solid var(--emerald-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1rem auto;
-  color: var(--emerald-600);
-  font-size: 20px;
+  margin: 0 auto 16px auto;
+  color: var(--emerald-primary);
+  font-size: 22px;
   box-shadow: 0 4px 10px rgba(5, 150, 105, 0.1);
 }
 
 .dropzone-title {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.6rem;
   font-weight: 400;
   color: var(--text-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 6px;
 }
 
 .dropzone-formats {
-  font-size: 0.775rem;
+  font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 24px;
 }
 
 .dropzone-formats strong {
   color: var(--text-dark);
 }
 
-/* Buttons */
-.btn-emerald-primary {
-  background: linear-gradient(135deg, #059669, #047857);
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 12px var(--emerald-glow);
-  transition: all 0.2s ease;
-}
-
-.btn-emerald-primary:hover {
-  opacity: 0.95;
-  transform: translateY(-1px);
-}
-
-.btn-outline-custom {
-  background-color: #ffffff;
-  color: var(--text-dark);
-  border: 1px solid #cbd5e1;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-outline-custom:hover {
-  border-color: var(--emerald-600);
-  color: var(--emerald-600);
-  background-color: var(--emerald-50);
-}
-
+/* Security Footnote */
 .security-footnote {
-  font-size: 0.75rem;
+  font-size: 12px;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .security-footnote i {
-  color: var(--emerald-600);
+  color: var(--emerald-primary);
 }
 
-/* Prompt Text Area */
-.prompt-area-box {
-  min-height: 190px;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  padding: 0.85rem;
+/* 4. FORM LABELS & INPUT STYLING */
+.form-label-custom {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-control-custom {
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
-  border: 1px solid var(--border-card);
+  font-size: 13.5px;
+  padding: 10px 14px;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+  height: 42px;
+}
+
+.form-control-custom::placeholder {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.form-control-custom:focus {
+  border-color: var(--emerald-primary) !important;
+  box-shadow: 0 0 0 3px var(--emerald-glow) !important;
+  outline: none;
+}
+
+/* Standard Textareas */
+textarea.form-control-custom {
+  height: auto;
+  min-height: 110px;
+  padding: 12px 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* EXPANDED AI BIO PROMPT TEXTAREA (HEIGHT 320PX) */
+.prompt-area-box {
+  min-height: 320px !important;
+  height: 320px !important;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
   background-color: #ffffff;
   color: var(--text-dark);
   resize: vertical;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .prompt-area-box:focus {
-  border-color: var(--emerald-600);
-  box-shadow: 0 0 0 3px var(--emerald-glow);
+  border-color: var(--emerald-primary) !important;
+  box-shadow: 0 0 0 3px var(--emerald-glow) !important;
   outline: none;
 }
 
@@ -324,48 +351,116 @@ body {
 
 /* Sample Prompt Chips */
 .sample-prompt-chip {
-  font-size: 0.725rem;
+  font-size: 12px;
   font-weight: 600;
-  padding: 0.35rem 0.7rem;
+  padding: 6px 14px;
   border-radius: 8px;
-  background-color: var(--emerald-50);
-  border: 1px solid #a7f3d0;
-  color: var(--emerald-700);
+  background-color: var(--emerald-light);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-dark);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .sample-prompt-chip:hover {
-  background-color: var(--emerald-600);
+  background-color: var(--emerald-primary);
   color: #ffffff;
-  border-color: var(--emerald-600);
+  border-color: var(--emerald-primary);
 }
 
-/* Output Card */
+/* 5. BUTTON STYLING */
+.btn-emerald-primary {
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 14px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px var(--emerald-glow);
+  transition: all 0.15s ease;
+}
+
+.btn-emerald-primary:hover {
+  opacity: 0.96;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+}
+
+.btn-outline-custom {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  font-size: 14px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.btn-outline-custom:hover {
+  border-color: var(--emerald-primary);
+  color: var(--emerald-primary);
+  background-color: var(--emerald-light);
+}
+
+/* 6. RIGHT OUTPUT PREVIEW CARD & TOOLBAR */
 .studio-output-card {
   background-color: #ffffff;
   border: 1px solid var(--border-card);
-  border-radius: 18px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .preview-toolbar {
-  padding: 0.75rem 1.25rem;
+  padding: 12px 20px;
   background-color: #0f172a;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 16px;
   flex-wrap: wrap;
+}
+
+/* Brightened High-Contrast JSON Button */
+.btn-bright-json {
+  background-color: #10b981 !important;
+  color: #ffffff !important;
+  border: 1px solid #34d399 !important;
+  font-weight: 800 !important;
+  font-size: 12.5px !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4) !important;
+  transition: all 0.15s ease !important;
+  cursor: pointer;
+}
+
+.btn-bright-json:hover {
+  background-color: #059669 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5) !important;
 }
 
 .preview-canvas-scroll {
   background-color: #070c18;
-  padding: 2rem 1.5rem;
+  padding: 32px 24px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -375,148 +470,13 @@ body {
   min-height: 600px;
 }
 
-/* ATS Resume Sheet */
-.ats-resume-sheet {
-  width: 100%;
-  max-width: 780px;
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  padding: 2.5rem 2.75rem;
-  border-radius: 6px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
-  font-family: var(--font-sans);
-  text-align: left;
-  margin-bottom: 2rem;
-}
-
-.resume-header {
-  border-bottom: 2px solid #0f172a !important;
-  padding-bottom: 0.85rem;
-  margin-bottom: 1.25rem;
-  text-align: center;
-}
-
-.resume-name {
-  font-size: 1.85rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.25rem;
-  color: #0f172a !important;
-}
-
-.resume-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #334155 !important;
-  margin-bottom: 0.5rem;
-}
-
-.resume-contact-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  font-size: 0.8rem;
-  color: #475569 !important;
-  font-weight: 500;
-}
-
-.resume-links-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 0.4rem;
-}
-
-.resume-links-bar a {
-  font-size: 0.8rem;
-  color: #2563eb !important;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.resume-section {
-  margin-top: 1.25rem;
-}
-
-.resume-section-heading {
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-bottom: 1.5px solid #0f172a !important;
-  padding-bottom: 0.25rem;
-  margin-bottom: 0.65rem;
-  color: #0f172a !important;
-}
-
-.resume-text {
-  font-size: 0.85rem;
-  color: #1e293b !important;
-  line-height: 1.55;
-  margin-bottom: 0.35rem;
-}
-
-.resume-item {
-  margin-bottom: 0.85rem;
-}
-
-.resume-item-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 0.875rem;
-}
-
-.resume-item-title {
-  font-weight: 800;
-  color: #0f172a !important;
-}
-
-.resume-item-tech {
-  font-size: 0.75rem;
-  color: #475569 !important;
-  font-weight: 600;
-}
-
-.resume-item-date {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #475569 !important;
-}
-
-.resume-item-sub {
-  font-size: 0.825rem;
-  color: #334155 !important;
-  font-weight: 600;
-}
-
-.resume-item-desc {
-  font-size: 0.835rem;
-  color: #1e293b !important;
-  margin-top: 0.2rem;
-  margin-bottom: 0.25rem;
-  line-height: 1.5;
-}
-
-.resume-link {
-  font-size: 0.775rem !important;
-  color: #2563eb !important;
-  text-decoration: none !important;
-  font-weight: 600 !important;
-  display: inline-block;
-  margin-top: 0.15rem;
-}
-
 /* Web Portfolio Sheet */
 .portfolio-web-sheet {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   color: #f8fafc;
   text-align: left;
-  margin-bottom: 2rem;
+  margin-bottom: 32px;
 }
 
 .port-hero {
@@ -526,11 +486,11 @@ body {
 }
 
 .port-avatar {
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--emerald-600);
+  border: 3px solid var(--emerald-primary);
   box-shadow: 0 4px 12px var(--emerald-glow);
 }
 
@@ -540,17 +500,108 @@ body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* Form Control Inputs for Manual Form Mode */
-.form-control-custom {
-  border: 1px solid var(--border-card);
+/* ATS Resume Sheet Styling */
+.ats-resume-sheet {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  padding: 2.5rem 2.75rem;
   border-radius: 8px;
-  font-size: 0.825rem;
-  padding: 0.45rem 0.75rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 840px;
+  text-align: left;
+  font-family: var(--font-sans);
+  margin-top: 1rem;
 }
 
-.form-control-custom:focus {
-  border-color: var(--emerald-600);
-  box-shadow: 0 0 0 3px var(--emerald-glow);
+.ats-resume-sheet * {
+  color: inherit;
+}
+
+.resume-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a !important;
+  margin-bottom: 0.25rem;
+}
+
+.resume-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--emerald-primary) !important;
+  margin-bottom: 0.75rem;
+}
+
+.resume-contact-bar, .resume-links-bar {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: #475569 !important;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.resume-contact-bar span, .resume-links-bar a {
+  color: #475569 !important;
+  text-decoration: none;
+}
+
+.resume-section {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.resume-section-heading {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #1e293b !important;
+  margin-bottom: 0.75rem;
+}
+
+.resume-text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #334155 !important;
+}
+
+.resume-item {
+  margin-bottom: 1rem;
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0f172a !important;
+}
+
+.resume-item-tech {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--emerald-primary) !important;
+}
+
+.resume-item-desc {
+  font-size: 0.85rem;
+  color: #475569 !important;
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.resume-item-sub {
+  font-size: 0.825rem;
+  color: #64748b !important;
+}
+
+.resume-link {
+  font-size: 0.8rem;
+  color: var(--emerald-primary) !important;
+  text-decoration: none;
 }
 
 /* Toast Message */
@@ -558,12 +609,12 @@ body {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background-color: var(--emerald-600);
+  background-color: var(--emerald-primary);
   color: #ffffff;
-  padding: 0.75rem 1.35rem;
+  padding: 12px 20px;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 13.5px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   z-index: 9999;
   display: none;
@@ -585,7 +636,9 @@ body {
   }
   .ats-resume-sheet {
     box-shadow: none !important;
-    padding: 0 !important;
-    max-width: 100% !important;
+    page-break-before: always;
+  }
+  .ats-pdf-divider {
+    display: none !important;
   }
 }

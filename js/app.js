@@ -1,11 +1,11 @@
 /**
- * Folio STUDIO — Optimized Event Controller & Multi-Mode Input Engine
+ * Folio STUDIO — Multi-Mode Input Engine & PDF Export Controller
  * Author: Sarthak Gaur (GLA University | GitHub: Placement-Milegi)
  */
 
 let currentData = { ...SARTHAK_DEFAULT_DATA };
 let activeUploadTab = "file"; // "file", "text", or "form"
-let activePreviewMode = "portfolio"; // "portfolio" or "resume"
+let activePreviewMode = "portfolio"; // "portfolio", "resume", or "both"
 let activeView = "preview"; // "preview" or "json"
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Initialize Form Fields with Sarthak's Default Profile
+ * Initialize Direct Form Inputs with Verified Profile Data
  */
 function initFormFields() {
   const d = SARTHAK_DEFAULT_DATA;
@@ -82,8 +82,9 @@ function setupEventListeners() {
   // Preview Mode Switchers
   bindClick("btn-view-portfolio", () => switchPreviewMode("portfolio"));
   bindClick("btn-view-resume", () => switchPreviewMode("resume"));
+  bindClick("btn-view-both", () => switchPreviewMode("both"));
 
-  // Process Text CTA & Form Handlers
+  // Process CTA & Form Handlers
   bindClick("btn-process-text", handleProcessText);
   bindClick("btn-generate-form", handleGenerateFromForm);
 
@@ -128,11 +129,19 @@ function setupEventListeners() {
     });
   });
 
-  // Export & Header Buttons
-  bindClick("btn-print-pdf", () => window.print());
-  bindClick("btn-top-print", () => window.print());
+  // Export & Header Buttons (Save PDF renders both Portfolio & ATS Resume)
+  bindClick("btn-print-pdf", handleSavePdf);
+  bindClick("btn-top-print", handleSavePdf);
   bindClick("btn-download-html", downloadHtmlFile);
-  bindClick("btn-copy-json", copyJsonToClipboard);
+  
+  // Brightened JSON Button Click Handler
+  bindClick("btn-copy-json", () => {
+    if (activeView === "json") {
+      showJsonView(false);
+    } else {
+      showJsonView(true);
+    }
+  });
   bindClick("btn-copy-json-tab", copyJsonToClipboard);
 
   // Load Sample Data
@@ -214,18 +223,26 @@ function switchPreviewMode(mode) {
   activePreviewMode = mode;
   const portBtn = document.getElementById("btn-view-portfolio");
   const resBtn = document.getElementById("btn-view-resume");
+  const bothBtn = document.getElementById("btn-view-both");
+
+  [portBtn, resBtn, bothBtn].forEach(b => {
+    if (b) {
+      b.classList.remove("btn-success", "fw-bold", "btn-info");
+      b.classList.add("btn-outline-light");
+    }
+  });
 
   if (mode === "portfolio") {
     portBtn?.classList.add("btn-success", "fw-bold");
     portBtn?.classList.remove("btn-outline-light");
-    resBtn?.classList.remove("btn-success", "fw-bold");
-    resBtn?.classList.add("btn-outline-light");
     highlightPill(2);
-  } else {
+  } else if (mode === "resume") {
     resBtn?.classList.add("btn-success", "fw-bold");
     resBtn?.classList.remove("btn-outline-light");
-    portBtn?.classList.remove("btn-success", "fw-bold");
-    portBtn?.classList.add("btn-outline-light");
+    highlightPill(3);
+  } else {
+    bothBtn?.classList.add("btn-info", "fw-bold", "text-dark");
+    bothBtn?.classList.remove("btn-outline-light");
     highlightPill(3);
   }
 
@@ -242,6 +259,7 @@ function showJsonView(showJson) {
     if (previewContainer) previewContainer.style.display = "none";
     if (jsonContainer) jsonContainer.style.display = "block";
     updateJsonCodeView();
+    highlightPill(4);
   } else {
     if (previewContainer) previewContainer.style.display = "flex";
     if (jsonContainer) jsonContainer.style.display = "none";
@@ -258,8 +276,17 @@ function highlightPill(n) {
   });
 }
 
+function handleSavePdf() {
+  // Switch output to show BOTH portfolio and ATS resume for complete PDF printing
+  const currentMode = activePreviewMode;
+  switchPreviewMode("both");
+  setTimeout(() => {
+    window.print();
+  }, 150);
+}
+
 /**
- * 3. File Drag & Drop + File Reader
+ * 3. File Drag & Drop + Document Parser
  */
 function setupDragAndDrop() {
   const dropzone = document.getElementById("dropzone-area");
@@ -413,8 +440,18 @@ function renderOutput() {
 
   if (activePreviewMode === "portfolio") {
     container.innerHTML = generatePortfolioHtml(currentData);
-  } else {
+  } else if (activePreviewMode === "resume") {
     container.innerHTML = generateATSResumeHtml(currentData);
+  } else {
+    // Mode "both" (PDF Export mode): renders Portfolio first, then ATS Resume Sheet
+    container.innerHTML = `
+      ${generatePortfolioHtml(currentData)}
+      <div class="ats-pdf-divider text-center my-4 text-slate-300 small">
+        <hr class="border-secondary mb-3">
+        <span class="badge bg-secondary font-monospace"><i class="fas fa-file-pdf me-1"></i>Page 2: ATS Clean Resume Sheet</span>
+      </div>
+      ${generateATSResumeHtml(currentData)}
+    `;
   }
 }
 
@@ -430,9 +467,8 @@ function generateATSResumeHtml(d) {
           ${d.phone ? `<span><i class="fas fa-phone me-1"></i>${escapeHtml(d.phone)}</span>` : ""}
         </div>
         <div class="resume-links-bar">
-          ${d.github ? `<a href="${d.github}" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>` : ""}
-          ${d.linkedin ? `<a href="${d.linkedin}" target="_blank"><i class="fab fa-linkedin me-1"></i>LinkedIn</a>` : ""}
-          ${d.portfolio ? `<a href="${d.portfolio}" target="_blank"><i class="fas fa-globe me-1"></i>Portfolio</a>` : ""}
+          ${d.github ? `<a href="${d.github}" target="_blank"><i class="fab fa-github me-1"></i>${escapeHtml(d.github)}</a>` : ""}
+          ${d.linkedin ? `<a href="${d.linkedin}" target="_blank"><i class="fab fa-linkedin me-1"></i>${escapeHtml(d.linkedin)}</a>` : ""}
         </div>
       </header>
 
