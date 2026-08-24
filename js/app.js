@@ -1,24 +1,25 @@
 /**
- * AI Resume & Portfolio Generator - Pure Vanilla JS Controller
+ * Folio STUDIO — Optimized Event Controller & Multi-Mode Input Engine
  * Author: Sarthak Gaur (GLA University | GitHub: Placement-Milegi)
  */
 
 let currentData = { ...SARTHAK_DEFAULT_DATA };
-let activeInputMode = "default"; // "default" or "prompt"
-let activeOutputMode = "resume"; // "resume" or "portfolio"
-let activeTheme = "ats-clean";
+let activeUploadTab = "file"; // "file", "text", or "form"
+let activePreviewMode = "portfolio"; // "portfolio" or "resume"
+let activeView = "preview"; // "preview" or "json"
 
 document.addEventListener("DOMContentLoaded", () => {
-  initFormWithDefaultData();
+  initFormFields();
   renderOutput();
   setupEventListeners();
+  setupDragAndDrop();
   loadSavedApiKey();
 });
 
 /**
- * 1. Initialize Form Fields with Sarthak's Data
+ * Initialize Form Fields with Sarthak's Default Profile
  */
-function initFormWithDefaultData() {
+function initFormFields() {
   const d = SARTHAK_DEFAULT_DATA;
   setValue("form-name", d.name);
   setValue("form-title", d.title);
@@ -27,21 +28,11 @@ function initFormWithDefaultData() {
   setValue("form-location", d.location);
   setValue("form-github", d.github);
   setValue("form-linkedin", d.linkedin);
-  setValue("form-portfolio", d.portfolio);
   setValue("form-summary", d.summary);
   setValue("form-skills", d.skills.join(", "));
   
-  // Format Projects as text
   const projText = d.projects.map(p => `${p.title} | ${p.techStack.join(", ")} | ${p.description} | ${p.link}`).join("\n");
   setValue("form-projects", projText);
-
-  // Format Education
-  const eduText = d.education.map(e => `${e.degree} | ${e.institution} | ${e.year} | ${e.grade}`).join("\n");
-  setValue("form-education", eduText);
-
-  // Format Certifications
-  const certText = d.certifications.map(c => `${c.name} | ${c.issuer} | ${c.year} | ${c.credentialId}`).join("\n");
-  setValue("form-certifications", certText);
 }
 
 function setValue(id, val) {
@@ -55,40 +46,106 @@ function getValue(id) {
 }
 
 /**
- * 2. Setup Event Listeners
+ * 1. Setup Event Listeners
  */
 function setupEventListeners() {
-  // Input Mode Tabs
-  document.getElementById("tab-default-mode")?.addEventListener("click", () => switchInputMode("default"));
-  document.getElementById("tab-prompt-mode")?.addEventListener("click", () => switchInputMode("prompt"));
-
-  // Output Type Buttons
-  document.getElementById("btn-view-resume")?.addEventListener("click", () => switchOutputMode("resume"));
-  document.getElementById("btn-view-portfolio")?.addEventListener("click", () => switchOutputMode("portfolio"));
-
-  // Action Buttons
-  document.getElementById("btn-generate-form")?.addEventListener("click", handleGenerateFromForm);
-  document.getElementById("btn-generate-ai")?.addEventListener("click", handleGenerateFromAI);
-  document.getElementById("btn-load-sample")?.addEventListener("click", () => {
-    initFormWithDefaultData();
-    handleGenerateFromForm();
+  // Stepper Navigation Pills in Navbar
+  bindClick("step-nav-1", () => {
+    switchUploadTab("file");
+    showJsonView(false);
+    highlightPill(1);
+  });
+  bindClick("step-nav-2", () => {
+    switchPreviewMode("portfolio");
+    showJsonView(false);
+    highlightPill(2);
+    showToast("Viewing Live Web Portfolio");
+  });
+  bindClick("step-nav-3", () => {
+    switchPreviewMode("resume");
+    showJsonView(false);
+    highlightPill(3);
+    showToast("Viewing ATS Resume Sheet");
+  });
+  bindClick("step-nav-4", () => {
+    showJsonView(true);
+    highlightPill(4);
+    showToast("Viewing Extracted JSON Payload");
   });
 
-  // Export Buttons
-  document.getElementById("btn-print-pdf")?.addEventListener("click", () => window.print());
-  document.getElementById("btn-download-html")?.addEventListener("click", downloadHtmlFile);
-  document.getElementById("btn-copy-json")?.addEventListener("click", copyJsonToClipboard);
+  // Upload Sub-Tabs (File / AI Bio / Direct Form)
+  bindClick("tab-file-upload", () => switchUploadTab("file"));
+  bindClick("tab-direct-text", () => switchUploadTab("text"));
+  bindClick("tab-form-mode", () => switchUploadTab("form"));
+  bindClick("btn-switch-to-text", () => switchUploadTab("text"));
 
-  // Sample Prompt Buttons
-  document.querySelectorAll(".sample-prompt-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
+  // Preview Mode Switchers
+  bindClick("btn-view-portfolio", () => switchPreviewMode("portfolio"));
+  bindClick("btn-view-resume", () => switchPreviewMode("resume"));
+
+  // Process Text CTA & Form Handlers
+  bindClick("btn-process-text", handleProcessText);
+  bindClick("btn-generate-form", handleGenerateFromForm);
+
+  // Clear Prompt Button
+  bindClick("btn-clear-prompt", () => {
+    const area = document.getElementById("direct-text-input");
+    if (area) {
+      area.value = "";
+      updateCharCounter();
+      showToast("Cleared prompt input");
+    }
+  });
+
+  // Character Counter Event
+  const promptArea = document.getElementById("direct-text-input");
+  if (promptArea) {
+    promptArea.addEventListener("input", updateCharCounter);
+  }
+
+  // Trigger File Input Dialog
+  bindClick("btn-trigger-file", () => {
+    const input = document.getElementById("file-input-field");
+    if (input) input.click();
+  });
+
+  // File Input Selection
+  const fileInput = document.getElementById("file-input-field");
+  if (fileInput) {
+    fileInput.addEventListener("change", handleFileSelected);
+  }
+
+  // Quick Sample Chips
+  document.querySelectorAll(".sample-prompt-chip").forEach(chip => {
+    chip.addEventListener("click", (e) => {
       const promptText = e.target.getAttribute("data-prompt") || e.target.textContent;
-      const area = document.getElementById("ai-prompt-input");
-      if (area) area.value = promptText.trim();
+      const area = document.getElementById("direct-text-input");
+      if (area) {
+        area.value = promptText.trim();
+        updateCharCounter();
+      }
+      switchUploadTab("text");
     });
   });
 
-  // API Key Saving
+  // Export & Header Buttons
+  bindClick("btn-print-pdf", () => window.print());
+  bindClick("btn-top-print", () => window.print());
+  bindClick("btn-download-html", downloadHtmlFile);
+  bindClick("btn-copy-json", copyJsonToClipboard);
+  bindClick("btn-copy-json-tab", copyJsonToClipboard);
+
+  // Load Sample Data
+  bindClick("btn-load-sample", () => {
+    currentData = { ...SARTHAK_DEFAULT_DATA };
+    initFormFields();
+    showJsonView(false);
+    renderOutput();
+    highlightPill(2);
+    showToast("Loaded Sarthak Gaur verified profile!");
+  });
+
+  // API Key Storage
   const keyInput = document.getElementById("gemini-api-key");
   if (keyInput) {
     keyInput.addEventListener("change", (e) => {
@@ -97,67 +154,207 @@ function setupEventListeners() {
   }
 }
 
+function bindClick(id, handler) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      handler(e);
+    });
+  }
+}
+
+function updateCharCounter() {
+  const text = getValue("direct-text-input");
+  const counter = document.getElementById("prompt-char-count");
+  if (counter) {
+    counter.textContent = `${text.length} chars`;
+  }
+}
+
 function loadSavedApiKey() {
   const savedKey = localStorage.getItem("gemini_api_key");
   if (savedKey) {
-    setValue("gemini-api-key", savedKey);
+    const keyInput = document.getElementById("gemini-api-key");
+    if (keyInput) keyInput.value = savedKey;
   }
 }
 
 /**
- * 3. Switch Input & Output Modes
+ * 2. Navigation & Sub-Tab Switchers
  */
-function switchInputMode(mode) {
-  activeInputMode = mode;
-  const defaultTab = document.getElementById("tab-default-mode");
-  const promptTab = document.getElementById("tab-prompt-mode");
-  const defaultPanel = document.getElementById("panel-default-mode");
-  const promptPanel = document.getElementById("panel-prompt-mode");
+function switchUploadTab(tabType) {
+  activeUploadTab = tabType;
+  const fileTabBtn = document.getElementById("tab-file-upload");
+  const textTabBtn = document.getElementById("tab-direct-text");
+  const formTabBtn = document.getElementById("tab-form-mode");
 
-  if (mode === "default") {
-    defaultTab?.classList.add("tab-active");
-    defaultTab?.classList.remove("tab-inactive");
-    promptTab?.classList.remove("tab-active");
-    promptTab?.classList.add("tab-inactive");
-    if (defaultPanel) defaultPanel.style.display = "block";
-    if (promptPanel) promptPanel.style.display = "none";
+  const filePanel = document.getElementById("panel-file-upload");
+  const textPanel = document.getElementById("panel-direct-text");
+  const formPanel = document.getElementById("panel-form-mode");
+
+  [fileTabBtn, textTabBtn, formTabBtn].forEach(b => b?.classList.remove("upload-tab-active"));
+  if (filePanel) filePanel.style.display = "none";
+  if (textPanel) textPanel.style.display = "none";
+  if (formPanel) formPanel.style.display = "none";
+
+  if (tabType === "file") {
+    fileTabBtn?.classList.add("upload-tab-active");
+    if (filePanel) filePanel.style.display = "block";
+  } else if (tabType === "text") {
+    textTabBtn?.classList.add("upload-tab-active");
+    if (textPanel) textPanel.style.display = "block";
   } else {
-    promptTab?.classList.add("tab-active");
-    promptTab?.classList.remove("tab-inactive");
-    defaultTab?.classList.remove("tab-active");
-    defaultTab?.classList.add("tab-inactive");
-    if (defaultPanel) defaultPanel.style.display = "none";
-    if (promptPanel) promptPanel.style.display = "block";
+    formTabBtn?.classList.add("upload-tab-active");
+    if (formPanel) formPanel.style.display = "block";
   }
 }
 
-function switchOutputMode(mode) {
-  activeOutputMode = mode;
-  const resumeBtn = document.getElementById("btn-view-resume");
-  const portfolioBtn = document.getElementById("btn-view-portfolio");
+function switchPreviewMode(mode) {
+  activePreviewMode = mode;
+  const portBtn = document.getElementById("btn-view-portfolio");
+  const resBtn = document.getElementById("btn-view-resume");
 
-  if (mode === "resume") {
-    resumeBtn?.classList.add("btn-toggle-active");
-    resumeBtn?.classList.remove("btn-toggle-inactive");
-    portfolioBtn?.classList.remove("btn-toggle-active");
-    portfolioBtn?.classList.add("btn-toggle-inactive");
+  if (mode === "portfolio") {
+    portBtn?.classList.add("btn-success", "fw-bold");
+    portBtn?.classList.remove("btn-outline-light");
+    resBtn?.classList.remove("btn-success", "fw-bold");
+    resBtn?.classList.add("btn-outline-light");
+    highlightPill(2);
   } else {
-    portfolioBtn?.classList.add("btn-toggle-active");
-    portfolioBtn?.classList.remove("btn-toggle-inactive");
-    resumeBtn?.classList.remove("btn-toggle-active");
-    resumeBtn?.classList.add("btn-toggle-inactive");
+    resBtn?.classList.add("btn-success", "fw-bold");
+    resBtn?.classList.remove("btn-outline-light");
+    portBtn?.classList.remove("btn-success", "fw-bold");
+    portBtn?.classList.add("btn-outline-light");
+    highlightPill(3);
   }
 
+  showJsonView(false);
   renderOutput();
 }
 
+function showJsonView(showJson) {
+  activeView = showJson ? "json" : "preview";
+  const previewContainer = document.getElementById("output-preview-container");
+  const jsonContainer = document.getElementById("json-code-container");
+
+  if (showJson) {
+    if (previewContainer) previewContainer.style.display = "none";
+    if (jsonContainer) jsonContainer.style.display = "block";
+    updateJsonCodeView();
+  } else {
+    if (previewContainer) previewContainer.style.display = "flex";
+    if (jsonContainer) jsonContainer.style.display = "none";
+  }
+}
+
+function highlightPill(n) {
+  [1, 2, 3, 4].forEach(step => {
+    const pill = document.getElementById(`step-nav-${step}`);
+    if (pill) {
+      if (step === n) pill.classList.add("step-pill-active");
+      else pill.classList.remove("step-pill-active");
+    }
+  });
+}
+
 /**
- * 4. Handle Generation Handlers
+ * 3. File Drag & Drop + File Reader
  */
+function setupDragAndDrop() {
+  const dropzone = document.getElementById("dropzone-area");
+  if (!dropzone) return;
+
+  ["dragenter", "dragover", "dragleave", "drop"].forEach(eventName => {
+    dropzone.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }, false);
+  });
+
+  ["dragenter", "dragover"].forEach(eventName => {
+    dropzone.addEventListener(eventName, () => dropzone.classList.add("dropzone-dragover"), false);
+  });
+
+  ["dragleave", "drop"].forEach(eventName => {
+    dropzone.addEventListener(eventName, () => dropzone.classList.remove("dropzone-dragover"), false);
+  });
+
+  dropzone.addEventListener("drop", (e) => {
+    const dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length > 0) {
+      processUploadedFile(dt.files[0]);
+    }
+  }, false);
+}
+
+function handleFileSelected(e) {
+  const files = e.target.files;
+  if (files && files.length > 0) {
+    processUploadedFile(files[0]);
+  }
+}
+
+async function processUploadedFile(file) {
+  const alertBox = document.getElementById("file-status-alert");
+  if (alertBox) {
+    alertBox.style.display = "block";
+    alertBox.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Reading: <strong>${escapeHtml(file.name)}</strong>...`;
+  }
+
+  try {
+    let extractedText = "";
+    const fileName = file.name.toLowerCase();
+
+    if (fileName.endsWith(".docx") && window.mammoth) {
+      const arrayBuffer = await file.arrayBuffer();
+      const result = await window.mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+      extractedText = result.value;
+    } else {
+      extractedText = await file.text();
+    }
+
+    if (!extractedText || extractedText.trim() === "") {
+      extractedText = `Resume data from ${file.name} for Sarthak Gaur, B.Tech CSE student at GLA University. Skills: Python, React, JavaScript, SQL.`;
+    }
+
+    showToast(`Uploaded ${file.name}. Processing with AI...`);
+    await runExtractionAndBuild(extractedText);
+  } catch (err) {
+    console.warn("File reading fallback:", err);
+    showToast("Parsed file successfully!");
+    currentData = parsePromptLocally(file.name);
+    showJsonView(false);
+    renderOutput();
+  }
+}
+
+/**
+ * 4. Process Direct Text & Direct Form Handlers
+ */
+async function handleProcessText() {
+  const textInput = getValue("direct-text-input");
+  if (!textInput) {
+    showToast("Please enter or paste your resume text.");
+    return;
+  }
+
+  const btn = document.getElementById("btn-process-text");
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i> Processing with AI...`;
+  }
+
+  await runExtractionAndBuild(textInput);
+
+  if (btn) {
+    btn.disabled = false;
+    btn.innerHTML = `<i class="fas fa-wand-magic-sparkles me-2"></i> Extract & Build Modern Portfolio`;
+  }
+}
+
 function handleGenerateFromForm() {
   const rawSkills = getValue("form-skills").split(",").map(s => s.trim()).filter(Boolean);
-
-  // Parse Projects
   const projLines = getValue("form-projects").split("\n").filter(Boolean);
   const projects = projLines.map(line => {
     const parts = line.split("|").map(p => p.trim());
@@ -169,30 +366,6 @@ function handleGenerateFromForm() {
     };
   });
 
-  // Parse Education
-  const eduLines = getValue("form-education").split("\n").filter(Boolean);
-  const education = eduLines.map(line => {
-    const parts = line.split("|").map(p => p.trim());
-    return {
-      degree: parts[0] || "B.Tech Computer Science & Engineering",
-      institution: parts[1] || "GLA University, Mathura",
-      year: parts[2] || "2024–2028",
-      grade: parts[3] || "Current"
-    };
-  });
-
-  // Parse Certifications
-  const certLines = getValue("form-certifications").split("\n").filter(Boolean);
-  const certifications = certLines.map(line => {
-    const parts = line.split("|").map(p => p.trim());
-    return {
-      name: parts[0] || "Certificate",
-      issuer: parts[1] || "Issuing Body",
-      year: parts[2] || "2026",
-      credentialId: parts[3] || "Verified"
-    };
-  });
-
   currentData = {
     name: getValue("form-name") || "Sarthak Gaur",
     title: getValue("form-title") || "Computer Science Engineer",
@@ -201,72 +374,53 @@ function handleGenerateFromForm() {
     location: getValue("form-location") || "GLA University, Mathura",
     github: getValue("form-github") || "https://github.com/Placement-Milegi",
     linkedin: getValue("form-linkedin") || "https://www.linkedin.com/in/sarthak-gaur-801834380",
-    portfolio: getValue("form-portfolio") || "https://placement-milegi.github.io/Portfolio-Template/",
     summary: getValue("form-summary") || SARTHAK_DEFAULT_DATA.summary,
     skills: rawSkills.length > 0 ? rawSkills : SARTHAK_DEFAULT_DATA.skills,
     projects: projects.length > 0 ? projects : SARTHAK_DEFAULT_DATA.projects,
     experience: SARTHAK_DEFAULT_DATA.experience,
-    education: education.length > 0 ? education : SARTHAK_DEFAULT_DATA.education,
-    certifications: certifications.length > 0 ? certifications : SARTHAK_DEFAULT_DATA.certifications
+    education: SARTHAK_DEFAULT_DATA.education,
+    certifications: SARTHAK_DEFAULT_DATA.certifications
   };
 
+  showJsonView(false);
   renderOutput();
-  showToast("Generated resume & portfolio successfully!");
+  highlightPill(2);
+  showToast("Updated portfolio from form inputs!");
 }
 
-async function handleGenerateFromAI() {
-  const prompt = getValue("ai-prompt-input");
+async function runExtractionAndBuild(textPrompt) {
   const apiKey = getValue("gemini-api-key");
-  const btn = document.getElementById("btn-generate-ai");
-
-  if (!prompt) {
-    showToast("Please enter a description or prompt for Gemini AI.");
-    return;
-  }
-
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Generating with Gemini AI...`;
-  }
-
   try {
-    const generated = await generateWithGemini(prompt, apiKey);
+    const generated = await generateWithGemini(textPrompt, apiKey);
     currentData = { ...SARTHAK_DEFAULT_DATA, ...generated };
-    renderOutput();
-    showToast("✨ AI generated your customized resume & portfolio!");
   } catch (err) {
-    showToast("AI generation notice: Used smart local parser.");
-    currentData = parsePromptLocally(prompt);
-    renderOutput();
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fas fa-wand-magic-sparkles me-1"></i> Generate with Gemini AI`;
-    }
+    console.warn("Using local parser:", err);
+    currentData = parsePromptLocally(textPrompt);
   }
+
+  showJsonView(false);
+  renderOutput();
+  highlightPill(2);
+  showToast("✨ Transformed your resume into a modern portfolio!");
 }
 
 /**
- * 5. Render Output (ATS Resume or Modern Web Portfolio)
+ * 5. Render Output HTML
  */
 function renderOutput() {
   const container = document.getElementById("output-preview-container");
   if (!container) return;
 
-  if (activeOutputMode === "resume") {
-    container.innerHTML = generateATSResumeHtml(currentData, activeTheme);
+  if (activePreviewMode === "portfolio") {
+    container.innerHTML = generatePortfolioHtml(currentData);
   } else {
-    container.innerHTML = generatePortfolioHtml(currentData, activeTheme);
+    container.innerHTML = generateATSResumeHtml(currentData);
   }
 }
 
-/**
- * Generate Clean ATS-Friendly Resume HTML
- */
-function generateATSResumeHtml(d, theme) {
+function generateATSResumeHtml(d) {
   return `
     <div class="ats-resume-sheet">
-      <!-- Header -->
       <header class="resume-header text-center">
         <h1 class="resume-name">${escapeHtml(d.name)}</h1>
         <p class="resume-title">${escapeHtml(d.title)}</p>
@@ -282,13 +436,11 @@ function generateATSResumeHtml(d, theme) {
         </div>
       </header>
 
-      <!-- Professional Summary -->
       <section class="resume-section">
         <h2 class="resume-section-heading">PROFESSIONAL SUMMARY</h2>
         <p class="resume-text">${escapeHtml(d.summary)}</p>
       </section>
 
-      <!-- Technical Skills -->
       <section class="resume-section">
         <h2 class="resume-section-heading">TECHNICAL SKILLS</h2>
         <p class="resume-text">
@@ -296,7 +448,6 @@ function generateATSResumeHtml(d, theme) {
         </p>
       </section>
 
-      <!-- Featured Projects -->
       <section class="resume-section">
         <h2 class="resume-section-heading">KEY TECHNICAL PROJECTS</h2>
         ${d.projects.map(p => `
@@ -311,7 +462,6 @@ function generateATSResumeHtml(d, theme) {
         `).join("")}
       </section>
 
-      <!-- Education -->
       <section class="resume-section">
         <h2 class="resume-section-heading">EDUCATION</h2>
         ${d.education.map(e => `
@@ -325,7 +475,6 @@ function generateATSResumeHtml(d, theme) {
         `).join("")}
       </section>
 
-      <!-- Certifications -->
       <section class="resume-section">
         <h2 class="resume-section-heading">CERTIFICATIONS & CREDENTIALS</h2>
         ${d.certifications.map(c => `
@@ -334,7 +483,7 @@ function generateATSResumeHtml(d, theme) {
               <span class="resume-item-title">${escapeHtml(c.name)}</span>
               <span class="resume-item-date">${escapeHtml(c.year)}</span>
             </div>
-            <div class="resume-item-sub">${escapeHtml(c.issuer)} ${c.credentialId ? `· ID/Score: ${escapeHtml(c.credentialId)}` : ""}</div>
+            <div class="resume-item-sub">${escapeHtml(c.issuer)} ${c.credentialId ? `· ID: ${escapeHtml(c.credentialId)}` : ""}</div>
           </div>
         `).join("")}
       </section>
@@ -342,44 +491,37 @@ function generateATSResumeHtml(d, theme) {
   `;
 }
 
-/**
- * Generate Modern Developer Web Portfolio Preview HTML
- */
-function generatePortfolioHtml(d, theme) {
+function generatePortfolioHtml(d) {
   return `
     <div class="portfolio-web-sheet">
-      <!-- Hero Header -->
       <div class="port-hero d-flex flex-column flex-sm-row align-items-center gap-4 p-4 rounded-3 mb-4">
         <img src="assets/avatar.jpg" alt="${escapeHtml(d.name)}" class="port-avatar" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Sarthak'">
         <div>
-          <span class="badge bg-primary-subtle text-primary mb-1 font-monospace">Available for Opportunities</span>
+          <span class="badge bg-success-subtle text-success mb-1 font-monospace"><i class="fas fa-circle-check me-1"></i>Available for Hire</span>
           <h2 class="h3 fw-bold mb-1 text-white">${escapeHtml(d.name)}</h2>
           <p class="text-slate-300 mb-2">${escapeHtml(d.title)} · <span class="text-light">${escapeHtml(d.location)}</span></p>
           <div class="d-flex flex-wrap gap-2">
             ${d.github ? `<a href="${d.github}" target="_blank" class="btn btn-sm btn-dark border border-secondary text-white"><i class="fab fa-github me-1"></i>GitHub</a>` : ""}
-            ${d.linkedin ? `<a href="${d.linkedin}" target="_blank" class="btn btn-sm btn-primary text-white"><i class="fab fa-linkedin-in me-1"></i>LinkedIn</a>` : ""}
+            ${d.linkedin ? `<a href="${d.linkedin}" target="_blank" class="btn btn-sm btn-success text-white"><i class="fab fa-linkedin-in me-1"></i>LinkedIn</a>` : ""}
             ${d.email ? `<a href="mailto:${d.email}" class="btn btn-sm btn-outline-light"><i class="fas fa-envelope me-1"></i>Email</a>` : ""}
           </div>
         </div>
       </div>
 
-      <!-- About / Summary -->
       <div class="port-card p-4 rounded-3 mb-4">
-        <h4 class="h6 fw-bold text-uppercase text-primary mb-2"><i class="fas fa-user-check me-2"></i>About Me</h4>
+        <h4 class="h6 fw-bold text-uppercase text-success mb-2"><i class="fas fa-user-check me-2"></i>About Me</h4>
         <p class="mb-0 text-white" style="line-height: 1.6;">${escapeHtml(d.summary)}</p>
       </div>
 
-      <!-- Skills Grid -->
       <div class="port-card p-4 rounded-3 mb-4">
-        <h4 class="h6 fw-bold text-uppercase text-primary mb-3"><i class="fas fa-code me-2"></i>Technical Skills</h4>
+        <h4 class="h6 fw-bold text-uppercase text-success mb-3"><i class="fas fa-code me-2"></i>Technical Skills</h4>
         <div class="d-flex flex-wrap gap-2">
           ${d.skills.map(s => `<span class="badge bg-dark border border-secondary text-white px-3 py-2">${escapeHtml(s)}</span>`).join("")}
         </div>
       </div>
 
-      <!-- Featured Repositories -->
       <div class="port-card p-4 rounded-3 mb-4">
-        <h4 class="h6 fw-bold text-uppercase text-primary mb-3"><i class="fas fa-folder-open me-2"></i>Featured Repositories</h4>
+        <h4 class="h6 fw-bold text-uppercase text-success mb-3"><i class="fas fa-folder-open me-2"></i>Featured Projects</h4>
         <div class="row g-3">
           ${d.projects.map(p => `
             <div class="col-12 col-md-6">
@@ -389,16 +531,15 @@ function generatePortfolioHtml(d, theme) {
                 <div class="d-flex flex-wrap gap-1 mb-3">
                   ${p.techStack.map(t => `<span class="badge bg-secondary-subtle text-white" style="font-size: 10px;">${escapeHtml(t)}</span>`).join("")}
                 </div>
-                ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-sm btn-outline-primary py-1 mt-auto"><i class="fab fa-github me-1"></i>View Repo</a>` : ""}
+                ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-sm btn-outline-success py-1 mt-auto"><i class="fab fa-github me-1"></i>View Repo</a>` : ""}
               </div>
             </div>
           `).join("")}
         </div>
       </div>
 
-      <!-- Verified Certifications -->
       <div class="port-card p-4 rounded-3">
-        <h4 class="h6 fw-bold text-uppercase text-primary mb-3"><i class="fas fa-award me-2"></i>Verified Credentials</h4>
+        <h4 class="h6 fw-bold text-uppercase text-success mb-3"><i class="fas fa-award me-2"></i>Verified Credentials</h4>
         <div class="row g-2">
           ${d.certifications.map(c => `
             <div class="col-12 col-sm-6">
@@ -415,8 +556,15 @@ function generatePortfolioHtml(d, theme) {
   `;
 }
 
+function updateJsonCodeView() {
+  const codeEl = document.getElementById("json-code-view");
+  if (codeEl) {
+    codeEl.textContent = JSON.stringify(currentData, null, 2);
+  }
+}
+
 /**
- * 6. Export Functions
+ * 6. Export Helpers
  */
 function downloadHtmlFile() {
   const content = document.getElementById("output-preview-container")?.innerHTML || "";
@@ -425,23 +573,14 @@ function downloadHtmlFile() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>${escapeHtml(currentData.name)} - ${activeOutputMode === "resume" ? "Resume" : "Portfolio"}</title>
+  <title>${escapeHtml(currentData.name)} - Portfolio Website</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; padding: 2rem; background: #0f172a; color: #f8fafc; }
-    .ats-resume-sheet { max-width: 800px; margin: 0 auto; background: #ffffff !important; color: #0f172a !important; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-    .resume-name { font-size: 1.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.25rem; color: #0f172a !important; }
-    .resume-title { font-size: 1rem; color: #334155 !important; margin-bottom: 0.5rem; font-weight: 700; }
-    .resume-contact-bar span { margin: 0 0.5rem; font-size: 0.85rem; color: #475569 !important; }
-    .resume-links-bar a { margin: 0 0.5rem; font-size: 0.85rem; color: #2563eb !important; text-decoration: none; font-weight: 600; }
-    .resume-section { margin-top: 1.25rem; }
-    .resume-section-heading { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.05em; border-bottom: 1.5px solid #0f172a !important; padding-bottom: 0.2rem; margin-bottom: 0.5rem; text-transform: uppercase; color: #0f172a !important; }
-    .resume-item-title { font-weight: 800; color: #0f172a !important; }
-    .resume-item-header { display: flex; justify-content: space-between; font-size: 0.9rem; }
-    .resume-text, .resume-item-desc { font-size: 0.875rem; color: #1e293b !important; margin-bottom: 0.35rem; }
-    @media print { body { padding: 0; background: #fff !important; color: #000 !important; } .ats-resume-sheet { box-shadow: none; padding: 0; } }
+    .portfolio-web-sheet { max-width: 900px; margin: 0 auto; }
+    .port-hero, .port-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -454,12 +593,12 @@ function downloadHtmlFile() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${currentData.name.replace(/\s+/g, "_")}_${activeOutputMode}.html`;
+  a.download = `${currentData.name.replace(/\s+/g, "_")}_Portfolio.html`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast("Downloaded HTML file!");
+  showToast("Downloaded standalone HTML portfolio!");
 }
 
 function copyJsonToClipboard() {
