@@ -1,0 +1,202 @@
+﻿================================================================================
+                    PROJECT SUBMISSION ANSWER SHEET
+   Google Form: https://docs.google.com/forms/d/e/1FAIpQLSeZEscPCtEXImd7Ccf4GySWYVqvvdmvNz8O4GGeylCA3a3x9g/viewform
+================================================================================
+
+--------------------------------------------------------------------------------
+SECTION 1: CANDIDATE & SUBMISSION DETAILS
+--------------------------------------------------------------------------------
+
+• Full Name:
+  Sarthak Gaur
+
+• Email Address:
+  [Enter your registered email / GLA email, e.g., sarthak@example.com]
+
+• University / Institute:
+  GLA University, Mathura
+
+• Degree & Specialization:
+  B.Tech in Computer Science and Engineering (AI & ML)
+
+• Batch / Year:
+  2024–2028 (or your current academic year)
+
+• GitHub Profile URL:
+  https://github.com/Placement-Milegi
+
+• LinkedIn Profile URL:
+  https://www.linkedin.com/in/sarthak-gaur-801834380?utm_source=share_via&utm_content=profile&utm_medium=member_android
+
+
+--------------------------------------------------------------------------------
+SECTION 2: REPOSITORY & PROJECT LINKS
+--------------------------------------------------------------------------------
+
+• Main Project Repository (Portfolio cum Dashboard):
+  https://github.com/Placement-Milegi/Portfolio_cum_Dashboard
+  (or: https://github.com/mayanks53262-ctrl/Portfolio_cum_Dashboard)
+
+• Portfolio Template Repository:
+  https://github.com/Placement-Milegi/Portfolio
+
+• DevBoard Template Repository:
+  https://github.com/Placement-Milegi/Dev_Dashboard
+
+• AI Resume & Portfolio Template Repository:
+  https://github.com/Placement-Milegi/Ai-Resume-and-Portfolio-Generator-Template
+
+• Crop Yield Prediction Repository:
+  https://github.com/Placement-Milegi/Crop-Yield-Projection
+
+• Deploy-X Hackathon ML Project:
+  https://github.com/Placement-Milegi/Deploy-X-Hackathon
+
+• Live Deployment / Hosted URL:
+  [Paste your Vercel/Netlify/GitHub Pages link here if deployed, e.g., https://portfolio-cum-dashboard.vercel.app]
+
+
+--------------------------------------------------------------------------------
+SECTION 3: CERTIFICATIONS & CREDENTIALS
+--------------------------------------------------------------------------------
+
+1. Microsoft Certified: Azure Fundamentals (AZ-900)
+   - Candidate Name: Sarthak Gaur
+   - Exam: Microsoft Azure Fundamentals (AZ-900)
+   - Issuing Authority: Microsoft / Certiport (NDS Pearson)
+   - Date: May 18, 2026
+   - Score: 785 / 1000 (Required: 700 - Passed)
+   - Exam Ref #: 50950682 | Candidate ID: 29440260
+
+2. Learn HTML Certificate of Completion
+   - Candidate Name: Sarthak Gaur
+   - Course: Learn HTML
+   - Issuing Authority: Programiz
+   - Date of Issue: 3rd August, 2025
+   - Certification Code: 8EA0D0496112
+
+3. HTML Certification Test - YouTube Course
+   - Candidate Name: Sarthak Gaur
+   - Issuing Authority: KnowledgeGate (Prashant Jain, Co-Founder)
+   - Certificate Verification Link: https://learn.knowledgegate.ai/learn/certificate/12334997-219998
+   - Certificate ID: 12334997-219998
+
+
+--------------------------------------------------------------------------------
+SECTION 4: PROJECT TITLE & ONE-LINE ELEVATOR PITCH
+--------------------------------------------------------------------------------
+
+• Project Title:
+  Portfolio cum Developer Dashboard with Integrated AI Resume Generator & Analytics
+
+• Short Tagline / Pitch (30 words):
+  A modern, high-performance portfolio and developer analytics hub featuring a Supabase-backed real-time sales dashboard (VOYX) and a Gemini AI-powered Resume-to-Portfolio generator with dynamic, swappable themes.
+
+
+--------------------------------------------------------------------------------
+SECTION 5: COMPREHENSIVE PROJECT DESCRIPTION (150–250 WORDS)
+--------------------------------------------------------------------------------
+
+• Project Overview:
+  This project is a comprehensive developer portfolio and interactive analytics platform that unites professional personal branding with real-world, functional web applications.
+
+  Key Integrated Modules:
+  1. Main Developer Portfolio: A lightweight, responsive, glassmorphic portfolio highlighting core competencies in AI/ML, Python, SQL, and full-stack web development with interactive canvas neural network animations and scroll-triggered reveals.
+  2. VOYX Sales Analytics Dashboard: A real-time business intelligence dashboard connected to a Supabase backend, featuring live KPI tracking, order telemetry, leaderboard analytics, Chart.js visual breakdowns, and client-side CSV exports.
+  3. AI Resume-to-Portfolio Generator: An AI SaaS micro-application powered by Google Gemini API (gemini-2.5-flash / gemini-3.5-flash). It accepts unstructured resume text, extracts structured JSON data with strict validation, and renders themeable, ATS-optimized portfolio websites across four swappable themes (Vivid, Bold, Editorial, Dark) with bidirectional iframe preview synchronization.
+  4. Unified DevBoard Analytics: Integrates developer profile metrics, activity streams, and repository tracking into a centralized interface.
+
+
+--------------------------------------------------------------------------------
+SECTION 6: TECH STACK & TOOLS USED
+--------------------------------------------------------------------------------
+
+• Frontend:
+  - HTML5, CSS3, Vanilla JavaScript (ES6+)
+  - React, TypeScript, Vite, Tailwind CSS (DevBoard)
+  - Chart.js (Data visualizations & interactive charts)
+  - Google Fonts (Space Grotesk, Inter, JetBrains Mono)
+  - Devicon / FontAwesome (Technology vector icons)
+
+• Backend & APIs:
+  - Python (Serverless functions via Vercel / local HTTP server)
+  - Google Gemini API (Structured JSON extraction & NLP parsing)
+  - Supabase (PostgreSQL Database, Real-time Subscriptions, REST API)
+  - GitHub REST API (Live repository stats, stars, forks)
+
+• Databases & Storage:
+  - Supabase / PostgreSQL
+  - SQLite fallback / MongoDB analytics logging
+
+• DevOps, Hosting & Tooling:
+  - Vercel (Serverless Python deployment & Static Site hosting)
+  - Git & GitHub (Version control & CI/CD workflow)
+  - Microsoft Azure
+
+
+--------------------------------------------------------------------------------
+SECTION 7: KEY FEATURES & INNOVATIONS
+--------------------------------------------------------------------------------
+
+1. Dynamic AI Resume Parsing:
+   Uses Google Gemini models with structured JSON schemas to parse raw resume text into standardized fields (skills, experience, projects, education, contact) without hallucinating missing data.
+
+2. Four Swappable Design Themes:
+   Real-time theme switching (Vivid, Bold, Editorial, Dark) with cross-window postMessage communication between the preview iframe and control panel.
+
+3. Live Supabase Analytics (VOYX):
+   Live sales KPI computation, revenue tracking, top performers leaderboard, and instant CSV report generation.
+
+4. Performance & Zero-Build Philosophy:
+   Core portfolio runs with zero build overhead, vanilla JavaScript canvas neural network animations, and ultra-fast loading times.
+
+5. Responsive & Accessible:
+   Fully mobile-optimized layout (320px to 4K displays) with WCAG-compliant color contrast and prefers-reduced-motion accessibility support.
+
+
+--------------------------------------------------------------------------------
+SECTION 8: AI USAGE DISCLOSURE & LOG (BOOTCAMP COMPLIANCE)
+--------------------------------------------------------------------------------
+
+• AI Tools Used:
+  - Google Gemini API (gemini-2.5-flash / gemini-3.5-flash)
+  - ChatGPT / Claude / Gemini Code Assist
+
+• AI Application in Project:
+  1. Runtime Prompt Engineering: Injected strict JSON schema prompts into Gemini API to parse plain-text resumes into structured object representations.
+  2. Scaffolding & Code Acceleration: Used AI tools to draft boilerplate layout structures, responsive CSS grid configurations, and Chart.js integration logic.
+
+• Human Corrections & Engineering Refinements:
+  - Hand-crafted defensive JSON sanitization to handle malformed AI outputs gracefully.
+  - Implemented client-side iframe postMessage communication for synchronized theme switching.
+  - Implemented offline / fallback data states when API keys or network requests are unavailable.
+  - Handled reduced-motion accessibility media queries across canvas animations.
+
+
+--------------------------------------------------------------------------------
+SECTION 9: CHALLENGES FACED & SOLUTIONS
+--------------------------------------------------------------------------------
+
+• Challenge 1: Handling inconsistent / hallucinated JSON responses from LLM APIs.
+  Solution: Implemented strict schema validation in Python (pi/generate.py), enforced esponse_mime_type="application/json", and added a normalization layer to populate default safe fallbacks for missing resume sections.
+
+• Challenge 2: Cross-frame theme synchronization between the parent dashboard and child iframe.
+  Solution: Designed a lightweight event bridge using window.postMessage to broadcast theme change events bi-directionally without reload latency.
+
+• Challenge 3: Real-time Supabase analytics and CSV export without heavy libraries.
+  Solution: Utilized vanilla JavaScript Blob and URL.createObjectURL APIs for instant CSV downloads and lightweight Chart.js rendering for high FPS analytics.
+
+
+--------------------------------------------------------------------------------
+SECTION 10: FUTURE IMPROVEMENTS / ROADMAP
+--------------------------------------------------------------------------------
+
+• Export to PDF / One-click custom domain hosting for generated portfolios.
+• Direct LinkedIn / GitHub OAuth profile import into the AI Resume generator.
+• Multi-language resume translation and ATS score analyzer.
+• Expanded DevBoard integrations (LeetCode, Codeforces, HackerRank live stats sync).
+
+================================================================================
+                            END OF ANSWER SHEET
+================================================================================
+

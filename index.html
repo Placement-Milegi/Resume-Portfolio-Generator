@@ -1,18 +1,277 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e8ce9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/><line x1='16' y1='13' x2='8' y2='13'/><line x1='16' y1='17' x2='8' y2='17'/><line x1='10' y1='9' x2='8' y2='9'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Novacv - AI-Powered Resume & Portfolio Generator</title>
-    <meta name="description" content="Build modern, professional, ATS-friendly resumes and stunning portfolios with AI in minutes." />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume & Portfolio Generator | Sarthak Gaur</title>
+  <meta name="description" content="Minimal dual-mode AI Resume and Portfolio builder powered by Google Gemini API. Built by Sarthak Gaur (GLA University | @Placement-Milegi).">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Bootstrap 5 CSS & FontAwesome 6 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="gen-navbar d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <div class="brand-icon-ai">
+        <i class="fas fa-wand-magic-sparkles"></i>
+      </div>
+      <div>
+        <h1 class="h6 fw-bold mb-0 text-white">AI Resume & Portfolio Generator</h1>
+        <span class="text-muted" style="font-size: 11px;">Powered by Google Gemini AI · Dual Mode Generator</span>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="d-flex align-items-center gap-2">
+      <button id="btn-load-sample" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1.5" title="Fill Sarthak Gaur Verified Profile">
+        <i class="fas fa-sparkles text-warning"></i>
+        <span>Load Sarthak's Data</span>
+      </button>
+
+      <div class="vr mx-1 text-secondary"></div>
+
+      <!-- Developer Info -->
+      <a href="https://github.com/Placement-Milegi" target="_blank" class="text-decoration-none d-flex align-items-center gap-2 text-white">
+        <img src="assets/avatar.jpg" alt="Sarthak Gaur" class="rounded-circle border border-primary" style="width: 32px; height: 32px; object-fit: cover;" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Sarthak'">
+        <span class="small fw-semibold d-none d-sm-inline">@Placement-Milegi</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Dual-Pane Container -->
+  <main class="dual-pane-container">
+    
+    <!-- LEFT PANE: INPUT CONTROLS -->
+    <section class="input-pane">
+      
+      <!-- Input Mode Switcher Tabs -->
+      <div class="mode-tabs">
+        <button id="tab-default-mode" class="tab-btn tab-active">
+          <i class="fas fa-sliders"></i>
+          <span>1. Default Form Mode</span>
+        </button>
+        <button id="tab-prompt-mode" class="tab-btn tab-inactive">
+          <i class="fas fa-robot text-warning"></i>
+          <span>2. Gemini AI Prompt Mode</span>
+        </button>
+      </div>
+
+      <!-- 1. OPTION 1: DEFAULT FORM MODE PANEL -->
+      <div id="panel-default-mode">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="small text-muted fw-semibold">Structured Input Fields:</span>
+          <span class="badge bg-primary-subtle text-primary font-monospace" style="font-size: 10px;">Form Direct</span>
+        </div>
+
+        <form onsubmit="event.preventDefault();" class="d-flex flex-column gap-3">
+          <!-- Name & Title -->
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label-custom">Full Name</label>
+              <input type="text" id="form-name" class="form-control form-control-dark" placeholder="e.g. Sarthak Gaur">
+            </div>
+            <div class="col-6">
+              <label class="form-label-custom">Professional Title</label>
+              <input type="text" id="form-title" class="form-control form-control-dark" placeholder="e.g. CS Engineer (AIML)">
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label-custom">Email</label>
+              <input type="email" id="form-email" class="form-control form-control-dark" placeholder="sarthak@example.com">
+            </div>
+            <div class="col-6">
+              <label class="form-label-custom">Phone</label>
+              <input type="text" id="form-phone" class="form-control form-control-dark" placeholder="+91 98765 43210">
+            </div>
+          </div>
+
+          <!-- Location & Links -->
+          <div>
+            <label class="form-label-custom">Location</label>
+            <input type="text" id="form-location" class="form-control form-control-dark" placeholder="GLA University, Mathura, India">
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label-custom">GitHub URL</label>
+              <input type="url" id="form-github" class="form-control form-control-dark" placeholder="https://github.com/...">
+            </div>
+            <div class="col-6">
+              <label class="form-label-custom">LinkedIn URL</label>
+              <input type="url" id="form-linkedin" class="form-control form-control-dark" placeholder="https://linkedin.com/in/...">
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div>
+            <label class="form-label-custom">Professional Summary / Bio</label>
+            <textarea id="form-summary" class="form-control form-control-dark" rows="3" placeholder="Brief ATS summary..."></textarea>
+          </div>
+
+          <!-- Skills -->
+          <div>
+            <label class="form-label-custom">Skills (Comma-separated)</label>
+            <input type="text" id="form-skills" class="form-control form-control-dark" placeholder="Python, React, JavaScript, SQL, Azure...">
+          </div>
+
+          <!-- Projects -->
+          <div>
+            <label class="form-label-custom">Projects (Title | Tech | Description | Link)</label>
+            <textarea id="form-projects" class="form-control form-control-dark font-monospace small" rows="4" placeholder="Project Name | Python, ML | Description | GitHub Link"></textarea>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <label class="form-label-custom">Education (Degree | University | Year | Grade)</label>
+            <textarea id="form-education" class="form-control form-control-dark font-monospace small" rows="2" placeholder="B.Tech CSE (AIML) | GLA University | 2024–2028 | Pass"></textarea>
+          </div>
+
+          <!-- Certifications -->
+          <div>
+            <label class="form-label-custom">Certifications (Name | Issuer | Year | ID/Score)</label>
+            <textarea id="form-certifications" class="form-control form-control-dark font-monospace small" rows="2" placeholder="Azure AZ-900 | Microsoft | 2026 | 785/1000"></textarea>
+          </div>
+
+          <!-- Generate Button -->
+          <button type="button" id="btn-generate-form" class="btn-generate-form mt-2">
+            <i class="fas fa-arrows-rotate me-1"></i> Update & Generate Preview
+          </button>
+        </form>
+      </div>
+
+      <!-- 2. OPTION 2: GEMINI AI PROMPT MODE PANEL -->
+      <div id="panel-prompt-mode" style="display: none;">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="small text-muted fw-semibold">Natural Language Prompt:</span>
+          <span class="badge bg-warning-subtle text-warning font-monospace" style="font-size: 10px;">Gemini 2.5 Flash</span>
+        </div>
+
+        <p class="text-muted small mb-2" style="font-size: 12px;">
+          Describe yourself, your skills, projects, and university. Gemini AI will extract and structure it into a professional resume & portfolio.
+        </p>
+
+        <!-- Prompt Text Area -->
+        <textarea
+          id="ai-prompt-input"
+          class="form-control form-control-dark prompt-box mb-2"
+          placeholder="e.g. I am Sarthak Gaur, B.Tech CSE (AIML) student at GLA University, Mathura (2024-2028). I passed Microsoft Azure Fundamentals (AZ-900) with 785/1000 score. My skills are Python, C++, React, JavaScript, SQL. I built DevBoard, Crop-Yield-Projection, and Deploy-X projects. Please build my resume."
+        ></textarea>
+
+        <!-- Sample Prompt Chips -->
+        <div class="mb-3">
+          <span class="form-label-custom d-block mb-1">Quick Sample Prompts:</span>
+          <div class="sample-prompts">
+            <button class="sample-prompt-btn" data-prompt="I am Sarthak Gaur, a B.Tech Computer Science and Engineering (AIML) student at GLA University, Mathura (2024–2028). I hold the Microsoft Certified: Azure Fundamentals (AZ-900) certification. My technical skillset includes Python, C++, JavaScript, React, SQL, and Machine Learning. I created projects including Portfolio, Dev_Dashboard, Ai-Resume-Generator, and Crop-Yield-Projection.">
+              🎓 Sarthak Gaur (GLA Univ AIML)
+            </button>
+            <button class="sample-prompt-btn" data-prompt="Full Stack Developer with 2+ years of hands-on experience in React, TypeScript, Node.js, and PostgreSQL. Built scalable SaaS analytics applications, integrated Stripe payment gateways, and created RESTful microservices.">
+              ⚡ Full-Stack Developer
+            </button>
+            <button class="sample-prompt-btn" data-prompt="AI & Machine Learning Engineer with expertise in Python, PyTorch, Scikit-Learn, and MLOps. Developed predictive regression models and deployed computer vision pipelines using FastAPI and Docker.">
+              🤖 AI / ML Engineer
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Gemini API Key -->
+        <div class="mb-3 p-2.5 rounded-3 bg-dark border border-secondary">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <label class="form-label-custom mb-0 text-white">Google Gemini API Key (Optional)</label>
+            <span class="text-success small" style="font-size: 10px;"><i class="fas fa-shield-alt me-1"></i>Client-Side Only</span>
+          </div>
+          <input
+            type="password"
+            id="gemini-api-key"
+            class="form-control form-control-dark font-monospace small"
+            placeholder="AIzaSy... (Leave empty to use built-in smart AI engine)"
+          >
+          <div class="text-muted mt-1" style="font-size: 10px;">
+            If left blank, our intelligent local NLP parser instantly processes your prompt offline.
+          </div>
+        </div>
+
+        <!-- Generate with AI Button -->
+        <button type="button" id="btn-generate-ai" class="btn-generate-ai">
+          <i class="fas fa-wand-magic-sparkles me-1"></i> Generate with Gemini AI
+        </button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANE: LIVE OUTPUT PREVIEW SCREEN -->
+    <section class="output-pane">
+      
+      <!-- Output Header / Toolbar -->
+      <header class="output-header">
+        
+        <!-- Output View Selector -->
+        <div class="btn-toggle-group">
+          <button id="btn-view-resume" class="btn-toggle-active">
+            <i class="fas fa-file-lines me-1"></i> 1. ATS Resume View
+          </button>
+          <button id="btn-view-portfolio" class="btn-toggle-inactive">
+            <i class="fas fa-globe me-1"></i> 2. Web Portfolio View
+          </button>
+        </div>
+
+        <!-- Export Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <!-- Print / Save as PDF -->
+          <button id="btn-print-pdf" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1" title="Print or Save as PDF">
+            <i class="fas fa-print text-info"></i>
+            <span class="d-none d-sm-inline">Save PDF</span>
+          </button>
+
+          <!-- Download Standalone HTML -->
+          <button id="btn-download-html" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1" title="Download standalone HTML file">
+            <i class="fas fa-file-arrow-down text-success"></i>
+            <span class="d-none d-sm-inline">Download HTML</span>
+          </button>
+
+          <!-- Copy JSON -->
+          <button id="btn-copy-json" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" title="Copy raw JSON data">
+            <i class="fas fa-code"></i>
+            <span class="d-none d-md-inline">JSON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Output Container -->
+      <div id="output-preview-scroll" class="output-preview-scroll">
+        <div id="output-preview-container" class="w-100 d-flex justify-content-center">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="generator-toast" class="generator-toast"></div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application Logic -->
+  <script src="js/geminiService.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>

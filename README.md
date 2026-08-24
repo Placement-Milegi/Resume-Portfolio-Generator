@@ -1,87 +1,80 @@
-# NovaCV — AI-Powered Resume & Portfolio Generator SaaS
+﻿# AI Resume & Developer Portfolio Generator
 
-NovaCV is a modern, full-featured AI-powered Resume and Portfolio Generator SaaS application built with React, TypeScript, Tailwind CSS, and Supabase.
+A lightweight, distraction-free **AI Resume & Developer Portfolio Generator** built with pure vanilla web technologies (**HTML5, CSS3, JavaScript**) and powered by the **Google Gemini API**.
 
----
-
-## 🌟 Key Features
-
-1. **AI Prompt-to-Resume & Portfolio**
-   - Natural language input parses directly into structured sections.
-   - Built-in intelligent rule & NLP parser works out of the box with zero setup.
-   - Supports Google Gemini and OpenAI API keys configured via settings or backend proxy.
-   - Strictly enhances provided information without hallucinating fake experience.
-
-2. **8 Professional Resume Templates**
-   - **Modern Clean**: 2-column sidebar design with subtle accent banners.
-   - **Minimalist Sans**: Typographic single column with clean lines.
-   - **ATS Maximum Score**: 100% ATS parseable single-column layout.
-   - **Executive Corporate**: Corporate header block for leadership roles.
-   - **Creative Accent**: Vibrant pills and visual badge indicators.
-   - **Tech & Developer**: Monospace tags and code-inspired layout.
-   - **Student & Graduate**: Education & coursework front-and-center.
-   - **Elite Executive**: Leadership summary with refined serif typography.
-
-3. **Real-Time ATS Resume Scanner**
-   - Live 0-100 ATS scoring gauge.
-   - Target job description keyword matching.
-   - Action verbs, quantifiable metrics, and formatting checks.
-
-4. **Live Split-Screen A4 Preview & High-Res PDF**
-   - Instant live updates as you type.
-   - Zoom in/out, fullscreen preview, font family selector, and accent colors.
-   - Pixel-perfect A4 PDF downloads with selectable text and clean pagination.
-
-5. **AI Portfolio Website Generator**
-   - 4 Portfolio themes (Neon Dark, Clean Light, Creative Aurora, Terminal).
-   - Responsive device preview container (Desktop, Tablet, Mobile).
-   - Standalone self-contained HTML export and portfolio PDF generation.
-
-6. **Dashboard & Project Management**
-   - Duplicate, rename, delete, and download cards.
-   - Undo/Redo history stack (Ctrl+Z / Ctrl+Y).
-   - JSON export and import.
-   - Supabase Auth + instant 1-click Demo account fallback.
+**Author**: **Sarthak Gaur**  
+**Institute**: **GLA University, Mathura** (B.Tech CSE - AIML)  
+**GitHub Profile**: [`@Placement-Milegi`](https://github.com/Placement-Milegi)  
+**Repository**: [`Ai-Resume-and-Portfolio-Generator-Template`](https://github.com/Placement-Milegi/Ai-Resume-and-Portfolio-Generator-Template)
 
 ---
 
-## 🚀 Quick Start & Local Setup
+## 🌟 Key Features & Workflow
 
-### 1. Install Dependencies
-```bash
-npm install
-```
+### 1. Two Generation Modes:
+* **Option 1: Default Form Mode ("Default Way")**:
+  - Direct structured input fields for Name, Title, Contact, Summary, Skills, Projects, Education, and Certifications.
+  - **1-Click Load Sarthak's Data**: Pre-fills the entire form with verified credentials (GLA University AIML, Microsoft Azure AZ-900, 6 GitHub projects).
+* **Option 2: Gemini AI Prompt Mode ("Prompt Way")**:
+  - Enter raw natural language prompts (e.g. *"I am Sarthak Gaur, B.Tech CSE student at GLA University with AZ-900 certificate, skilled in Python, React, C++, and built DevBoard and Crop-Yield-Projection..."*).
+  - Direct integration with **Google Gemini API** (`gemini-2.5-flash` / `gemini-1.5-flash`) with structured JSON schema extraction.
+  - Built-in smart client-side NLP fallback engine when operating offline or without an API key.
 
-### 2. Start Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+### 2. Dual Live Output Views:
+* **📄 ATS Resume View**:
+  - Clean, high-contrast, single-column resume optimized for Automated Tracking Systems (ATS).
+  - Proper typographic hierarchy and clean section dividers.
+* **🌐 Web Portfolio View**:
+  - Modern interactive developer portfolio preview featuring avatar, technical badges, repository cards with GitHub links, and verified certification badges.
 
-### 3. Build for Production
-```bash
-npm run build
-```
+### 3. Clean Export Actions:
+* 🖨️ **Save as PDF / Print**: Uses `@media print` CSS rules for instant print-to-PDF formatting.
+* 💾 **Download HTML File**: Generates a standalone, self-contained HTML file ready to share or host.
+* 📋 **Copy Raw JSON**: Copies standardized structured JSON to clipboard.
+
+### 4. Pure Vanilla Architecture (Zero-Build):
+* No React, Node modules, Vite, or complex build tooling.
+* Simply double-click `index.html` to open in any web browser!
 
 ---
 
 ## 📁 Project Structure
 
+```text
+Ai-Resume-and-Portfolio-Generator-Template/
+├── index.html              # Main dual-pane generator web application
+├── favicon.svg             # Brand vector icon
+├── avatar.jpg              # Sarthak Gaur portrait avatar
+├── .nojekyll               # GitHub Pages deployment configuration
+├── css/
+│   └── style.css           # Dual-pane styling, ATS resume paper & print CSS
+├── js/
+│   ├── geminiService.js    # Google Gemini API client & intelligent NLP parser
+│   └── app.js              # Vanilla JS controller, form syncing & export logic
+├── assets/
+│   └── avatar.jpg          # Profile avatar asset
+└── README.md
 ```
-E:\ai-resume-portfolio-generator/
-├── src/
-│   ├── components/
-│   │   ├── auth/           # AuthModal, SettingsModal
-│   │   ├── dashboard/      # Dashboard, CreateModal, ProjectCards
-│   │   ├── landing/        # Navbar, Hero, Features, Templates, Pricing, FAQ, Footer
-│   │   ├── resume-builder/ # Editor, Live A4 Preview, ATS Modal, 8 Templates
-│   │   └── portfolio-builder/ # Editor, Device Preview, Customizer, 4 Themes
-│   ├── context/            # Auth, Theme, Toast, Resume, Portfolio Contexts
-│   ├── data/               # Sample data and Template definitions
-│   ├── services/           # AI Service, ATS Service, PDF Service, Supabase, Storage
-│   └── types/              # TypeScript models for Resumes and Portfolios
-├── server/                 # Express backend proxy for AI endpoints
-├── supabase/               # PostgreSQL schema with Row Level Security (RLS)
-├── package.json
-└── vite.config.ts
+
+---
+
+## 💻 How to Run & Host
+
+### Run Locally:
+Open `index.html` directly in Chrome, Edge, Firefox, or Safari:
+```bash
+# Or run with any local static server:
+npx serve .
+# Or Python:
+python -m http.server 8000
 ```
+
+### Host on GitHub Live (GitHub Pages):
+1. Push to your repository:
+   ```bash
+   git add .
+   git commit -m "Pure vanilla dual-mode AI Resume and Portfolio Generator with Gemini API"
+   git push origin main
+   ```
+2. Go to **Settings** → **Pages** → Source: **Deploy from a branch** → Branch: **`main` / `(root)`** → Click **Save**.
+3. Live URL: `https://placement-milegi.github.io/Ai-Resume-and-Portfolio-Generator-Template/`
