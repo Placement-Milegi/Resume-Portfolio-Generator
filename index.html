@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -80,11 +80,11 @@
         <form onsubmit="event.preventDefault();" class="d-flex flex-column gap-3">
           <!-- Name & Title -->
           <div class="row g-2">
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">Full Name</label>
               <input type="text" id="form-name" class="form-control form-control-dark" placeholder="e.g. Sarthak Gaur">
             </div>
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">Professional Title</label>
               <input type="text" id="form-title" class="form-control form-control-dark" placeholder="e.g. CS Engineer (AIML)">
             </div>
@@ -92,31 +92,37 @@
 
           <!-- Contact Details -->
           <div class="row g-2">
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">Email</label>
               <input type="email" id="form-email" class="form-control form-control-dark" placeholder="sarthak@example.com">
             </div>
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">Phone</label>
               <input type="text" id="form-phone" class="form-control form-control-dark" placeholder="+91 98765 43210">
             </div>
           </div>
 
-          <!-- Location & Links -->
+          <!-- Location -->
           <div>
             <label class="form-label-custom">Location</label>
             <input type="text" id="form-location" class="form-control form-control-dark" placeholder="GLA University, Mathura, India">
           </div>
 
+          <!-- Links -->
           <div class="row g-2">
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">GitHub URL</label>
               <input type="url" id="form-github" class="form-control form-control-dark" placeholder="https://github.com/...">
             </div>
-            <div class="col-6">
+            <div class="col-12 col-sm-6">
               <label class="form-label-custom">LinkedIn URL</label>
               <input type="url" id="form-linkedin" class="form-control form-control-dark" placeholder="https://linkedin.com/in/...">
             </div>
+          </div>
+
+          <div>
+            <label class="form-label-custom">Portfolio Website URL</label>
+            <input type="url" id="form-portfolio" class="form-control form-control-dark" placeholder="https://placement-milegi.github.io/...">
           </div>
 
           <!-- Summary -->
@@ -134,19 +140,19 @@
           <!-- Projects -->
           <div>
             <label class="form-label-custom">Projects (Title | Tech | Description | Link)</label>
-            <textarea id="form-projects" class="form-control form-control-dark font-monospace small" rows="4" placeholder="Project Name | Python, ML | Description | GitHub Link"></textarea>
+            <textarea id="form-projects" class="form-control form-control-dark font-monospace small" rows="5" placeholder="Project Name | Python, ML | Description | GitHub Link"></textarea>
           </div>
 
           <!-- Education -->
           <div>
             <label class="form-label-custom">Education (Degree | University | Year | Grade)</label>
-            <textarea id="form-education" class="form-control form-control-dark font-monospace small" rows="2" placeholder="B.Tech CSE (AIML) | GLA University | 2024–2028 | Pass"></textarea>
+            <textarea id="form-education" class="form-control form-control-dark font-monospace small" rows="3" placeholder="B.Tech CSE (AIML) | GLA University | 2024–2028 | Pass"></textarea>
           </div>
 
           <!-- Certifications -->
           <div>
             <label class="form-label-custom">Certifications (Name | Issuer | Year | ID/Score)</label>
-            <textarea id="form-certifications" class="form-control form-control-dark font-monospace small" rows="2" placeholder="Azure AZ-900 | Microsoft | 2026 | 785/1000"></textarea>
+            <textarea id="form-certifications" class="form-control form-control-dark font-monospace small" rows="3" placeholder="Azure AZ-900 | Microsoft | 2026 | 785/1000"></textarea>
           </div>
 
           <!-- Generate Button -->
@@ -176,10 +182,10 @@
 
         <!-- Sample Prompt Chips -->
         <div class="mb-3">
-          <span class="form-label-custom d-block mb-1">Quick Sample Prompts:</span>
+          <span class="form-label-custom d-block mb-1 font-semibold">Quick Sample Prompts:</span>
           <div class="sample-prompts">
             <button class="sample-prompt-btn" data-prompt="I am Sarthak Gaur, a B.Tech Computer Science and Engineering (AIML) student at GLA University, Mathura (2024–2028). I hold the Microsoft Certified: Azure Fundamentals (AZ-900) certification. My technical skillset includes Python, C++, JavaScript, React, SQL, and Machine Learning. I created projects including Portfolio, Dev_Dashboard, Ai-Resume-Generator, and Crop-Yield-Projection.">
-              🎓 Sarthak Gaur (GLA Univ AIML)
+              🎓 Sarthak Gaur (GLA Univ AIML Profile)
             </button>
             <button class="sample-prompt-btn" data-prompt="Full Stack Developer with 2+ years of hands-on experience in React, TypeScript, Node.js, and PostgreSQL. Built scalable SaaS analytics applications, integrated Stripe payment gateways, and created RESTful microservices.">
               ⚡ Full-Stack Developer
@@ -255,7 +261,7 @@
 
       <!-- Live Output Container -->
       <div id="output-preview-scroll" class="output-preview-scroll">
-        <div id="output-preview-container" class="w-100 d-flex justify-content-center">
+        <div id="output-preview-container" class="w-100 d-flex flex-column align-items-center">
           <!-- Rendered dynamically by app.js -->
         </div>
       </div>

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * AI Resume & Portfolio Generator - Pure Vanilla JS Controller
  * Author: Sarthak Gaur (GLA University | GitHub: Placement-Milegi)
  */
@@ -65,12 +65,6 @@ function setupEventListeners() {
   // Output Type Buttons
   document.getElementById("btn-view-resume")?.addEventListener("click", () => switchOutputMode("resume"));
   document.getElementById("btn-view-portfolio")?.addEventListener("click", () => switchOutputMode("portfolio"));
-
-  // Theme Selector
-  document.getElementById("theme-select")?.addEventListener("change", (e) => {
-    activeTheme = e.target.value;
-    renderOutput();
-  });
 
   // Action Buttons
   document.getElementById("btn-generate-form")?.addEventListener("click", handleGenerateFromForm);
@@ -271,7 +265,7 @@ function renderOutput() {
  */
 function generateATSResumeHtml(d, theme) {
   return `
-    <div class="ats-resume-sheet theme-${theme}">
+    <div class="ats-resume-sheet">
       <!-- Header -->
       <header class="resume-header text-center">
         <h1 class="resume-name">${escapeHtml(d.name)}</h1>
@@ -281,7 +275,7 @@ function generateATSResumeHtml(d, theme) {
           ${d.email ? `<span><i class="fas fa-envelope me-1"></i>${escapeHtml(d.email)}</span>` : ""}
           ${d.phone ? `<span><i class="fas fa-phone me-1"></i>${escapeHtml(d.phone)}</span>` : ""}
         </div>
-        <div class="resume-links-bar mt-1">
+        <div class="resume-links-bar">
           ${d.github ? `<a href="${d.github}" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>` : ""}
           ${d.linkedin ? `<a href="${d.linkedin}" target="_blank"><i class="fab fa-linkedin me-1"></i>LinkedIn</a>` : ""}
           ${d.portfolio ? `<a href="${d.portfolio}" target="_blank"><i class="fas fa-globe me-1"></i>Portfolio</a>` : ""}
@@ -309,10 +303,10 @@ function generateATSResumeHtml(d, theme) {
           <div class="resume-item">
             <div class="resume-item-header">
               <span class="resume-item-title">${escapeHtml(p.title)}</span>
-              <span class="resume-item-tech font-monospace">[${p.techStack.map(t => escapeHtml(t)).join(", ")}]</span>
+              <span class="resume-item-tech">[${p.techStack.map(t => escapeHtml(t)).join(", ")}]</span>
             </div>
             <p class="resume-item-desc">${escapeHtml(p.description)}</p>
-            ${p.link ? `<a href="${p.link}" target="_blank" class="resume-link text-primary small"><i class="fab fa-github me-1"></i>${escapeHtml(p.link)}</a>` : ""}
+            ${p.link ? `<a href="${p.link}" target="_blank" class="resume-link"><i class="fab fa-github me-1"></i>${escapeHtml(p.link)}</a>` : ""}
           </div>
         `).join("")}
       </section>
@@ -326,7 +320,7 @@ function generateATSResumeHtml(d, theme) {
               <span class="resume-item-title">${escapeHtml(e.degree)}</span>
               <span class="resume-item-date">${escapeHtml(e.year)}</span>
             </div>
-            <div class="resume-item-sub">${escapeHtml(e.institution)} · <span class="text-muted">${escapeHtml(e.grade)}</span></div>
+            <div class="resume-item-sub">${escapeHtml(e.institution)} · <span>${escapeHtml(e.grade)}</span></div>
           </div>
         `).join("")}
       </section>
@@ -337,10 +331,10 @@ function generateATSResumeHtml(d, theme) {
         ${d.certifications.map(c => `
           <div class="resume-item mb-1">
             <div class="resume-item-header">
-              <span class="fw-bold">${escapeHtml(c.name)}</span>
+              <span class="resume-item-title">${escapeHtml(c.name)}</span>
               <span class="resume-item-date">${escapeHtml(c.year)}</span>
             </div>
-            <div class="small text-muted">${escapeHtml(c.issuer)} ${c.credentialId ? `· ID/Score: ${escapeHtml(c.credentialId)}` : ""}</div>
+            <div class="resume-item-sub">${escapeHtml(c.issuer)} ${c.credentialId ? `· ID/Score: ${escapeHtml(c.credentialId)}` : ""}</div>
           </div>
         `).join("")}
       </section>
@@ -353,18 +347,18 @@ function generateATSResumeHtml(d, theme) {
  */
 function generatePortfolioHtml(d, theme) {
   return `
-    <div class="portfolio-web-sheet theme-${theme}">
+    <div class="portfolio-web-sheet">
       <!-- Hero Header -->
       <div class="port-hero d-flex flex-column flex-sm-row align-items-center gap-4 p-4 rounded-3 mb-4">
         <img src="assets/avatar.jpg" alt="${escapeHtml(d.name)}" class="port-avatar" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Sarthak'">
         <div>
-          <span class="badge bg-primary-subtle text-primary mb-1">Available for Opportunities</span>
-          <h2 class="h3 fw-bold mb-1">${escapeHtml(d.name)}</h2>
-          <p class="text-muted mb-2">${escapeHtml(d.title)} · <span class="text-body-secondary">${escapeHtml(d.location)}</span></p>
+          <span class="badge bg-primary-subtle text-primary mb-1 font-monospace">Available for Opportunities</span>
+          <h2 class="h3 fw-bold mb-1 text-white">${escapeHtml(d.name)}</h2>
+          <p class="text-slate-300 mb-2">${escapeHtml(d.title)} · <span class="text-light">${escapeHtml(d.location)}</span></p>
           <div class="d-flex flex-wrap gap-2">
-            ${d.github ? `<a href="${d.github}" target="_blank" class="btn btn-sm btn-dark"><i class="fab fa-github me-1"></i>GitHub</a>` : ""}
-            ${d.linkedin ? `<a href="${d.linkedin}" target="_blank" class="btn btn-sm btn-primary"><i class="fab fa-linkedin-in me-1"></i>LinkedIn</a>` : ""}
-            ${d.email ? `<a href="mailto:${d.email}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-envelope me-1"></i>Email</a>` : ""}
+            ${d.github ? `<a href="${d.github}" target="_blank" class="btn btn-sm btn-dark border border-secondary text-white"><i class="fab fa-github me-1"></i>GitHub</a>` : ""}
+            ${d.linkedin ? `<a href="${d.linkedin}" target="_blank" class="btn btn-sm btn-primary text-white"><i class="fab fa-linkedin-in me-1"></i>LinkedIn</a>` : ""}
+            ${d.email ? `<a href="mailto:${d.email}" class="btn btn-sm btn-outline-light"><i class="fas fa-envelope me-1"></i>Email</a>` : ""}
           </div>
         </div>
       </div>
@@ -372,14 +366,14 @@ function generatePortfolioHtml(d, theme) {
       <!-- About / Summary -->
       <div class="port-card p-4 rounded-3 mb-4">
         <h4 class="h6 fw-bold text-uppercase text-primary mb-2"><i class="fas fa-user-check me-2"></i>About Me</h4>
-        <p class="mb-0 text-muted" style="line-height: 1.6;">${escapeHtml(d.summary)}</p>
+        <p class="mb-0 text-white" style="line-height: 1.6;">${escapeHtml(d.summary)}</p>
       </div>
 
       <!-- Skills Grid -->
       <div class="port-card p-4 rounded-3 mb-4">
         <h4 class="h6 fw-bold text-uppercase text-primary mb-3"><i class="fas fa-code me-2"></i>Technical Skills</h4>
         <div class="d-flex flex-wrap gap-2">
-          ${d.skills.map(s => `<span class="badge bg-body-tertiary border text-body px-3 py-2">${escapeHtml(s)}</span>`).join("")}
+          ${d.skills.map(s => `<span class="badge bg-dark border border-secondary text-white px-3 py-2">${escapeHtml(s)}</span>`).join("")}
         </div>
       </div>
 
@@ -389,11 +383,11 @@ function generatePortfolioHtml(d, theme) {
         <div class="row g-3">
           ${d.projects.map(p => `
             <div class="col-12 col-md-6">
-              <div class="p-3 rounded border bg-body h-100 d-flex flex-column">
-                <div class="fw-bold mb-1">${escapeHtml(p.title)}</div>
-                <p class="small text-muted flex-grow-1">${escapeHtml(p.description)}</p>
-                <div class="d-flex flex-wrap gap-1 mb-2">
-                  ${p.techStack.map(t => `<span class="badge bg-secondary-subtle text-secondary" style="font-size: 10px;">${escapeHtml(t)}</span>`).join("")}
+              <div class="p-3 rounded border border-secondary bg-dark h-100 d-flex flex-column">
+                <div class="fw-bold text-white mb-1">${escapeHtml(p.title)}</div>
+                <p class="small text-slate-300 flex-grow-1 mb-2">${escapeHtml(p.description)}</p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  ${p.techStack.map(t => `<span class="badge bg-secondary-subtle text-white" style="font-size: 10px;">${escapeHtml(t)}</span>`).join("")}
                 </div>
                 ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-sm btn-outline-primary py-1 mt-auto"><i class="fab fa-github me-1"></i>View Repo</a>` : ""}
               </div>
@@ -408,9 +402,9 @@ function generatePortfolioHtml(d, theme) {
         <div class="row g-2">
           ${d.certifications.map(c => `
             <div class="col-12 col-sm-6">
-              <div class="p-2.5 rounded border bg-body">
-                <div class="fw-semibold small">${escapeHtml(c.name)}</div>
-                <div class="text-muted" style="font-size: 11px;">${escapeHtml(c.issuer)} · ${escapeHtml(c.year)}</div>
+              <div class="p-2.5 rounded border border-secondary bg-dark">
+                <div class="fw-semibold text-white small">${escapeHtml(c.name)}</div>
+                <div class="text-slate-300" style="font-size: 11px;">${escapeHtml(c.issuer)} · ${escapeHtml(c.year)}</div>
                 ${c.credentialId ? `<div class="text-success font-monospace" style="font-size: 10px;">ID: ${escapeHtml(c.credentialId)}</div>` : ""}
               </div>
             </div>
@@ -436,18 +430,18 @@ function downloadHtmlFile() {
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; padding: 2rem; background: #f8fafc; color: #0f172a; }
-    .ats-resume-sheet { max-width: 800px; margin: 0 auto; background: #ffffff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .resume-name { font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.25rem; }
-    .resume-title { font-size: 1rem; color: #475569; margin-bottom: 0.5rem; }
-    .resume-contact-bar span { margin: 0 0.5rem; font-size: 0.85rem; color: #64748b; }
-    .resume-links-bar a { margin: 0 0.5rem; font-size: 0.85rem; color: #2563eb; text-decoration: none; }
+    body { font-family: 'Inter', sans-serif; padding: 2rem; background: #0f172a; color: #f8fafc; }
+    .ats-resume-sheet { max-width: 800px; margin: 0 auto; background: #ffffff !important; color: #0f172a !important; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .resume-name { font-size: 1.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.25rem; color: #0f172a !important; }
+    .resume-title { font-size: 1rem; color: #334155 !important; margin-bottom: 0.5rem; font-weight: 700; }
+    .resume-contact-bar span { margin: 0 0.5rem; font-size: 0.85rem; color: #475569 !important; }
+    .resume-links-bar a { margin: 0 0.5rem; font-size: 0.85rem; color: #2563eb !important; text-decoration: none; font-weight: 600; }
     .resume-section { margin-top: 1.25rem; }
-    .resume-section-heading { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.05em; border-bottom: 1.5px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 0.5rem; text-transform: uppercase; }
-    .resume-item-title { font-weight: 700; }
+    .resume-section-heading { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.05em; border-bottom: 1.5px solid #0f172a !important; padding-bottom: 0.2rem; margin-bottom: 0.5rem; text-transform: uppercase; color: #0f172a !important; }
+    .resume-item-title { font-weight: 800; color: #0f172a !important; }
     .resume-item-header { display: flex; justify-content: space-between; font-size: 0.9rem; }
-    .resume-text, .resume-item-desc { font-size: 0.875rem; color: #334155; margin-bottom: 0.35rem; }
-    @media print { body { padding: 0; background: #fff; } .ats-resume-sheet { box-shadow: none; padding: 0; } }
+    .resume-text, .resume-item-desc { font-size: 0.875rem; color: #1e293b !important; margin-bottom: 0.35rem; }
+    @media print { body { padding: 0; background: #fff !important; color: #000 !important; } .ats-resume-sheet { box-shadow: none; padding: 0; } }
   </style>
 </head>
 <body>
