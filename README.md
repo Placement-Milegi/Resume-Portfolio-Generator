@@ -37,7 +37,66 @@ A lightweight, distraction-free **AI Resume & Developer Portfolio Generator** bu
 * Simply double-click `index.html` to open in any web browser!
 
 ---
+Work Distribution Plan
+Team Member 1: Project Manager & QA Lead
 
+Core Responsibilities: Organize the workflow using an Agile approach, manage tasks on a Kanban board (like Notion or Jira), and ensure the project stays on schedule.
+
+Technical Tasks:
+
+Review and approve GitHub Pull Requests from the rest of the team.
+
+Conduct end-to-end bug testing on the final application.
+
+Test the UI across different screen sizes (mobile, tablet, desktop).
+
+Team Member 2: UI/UX & Frontend Developer
+
+Core Responsibilities: Own the visual structure and styling of the application.
+
+Technical Tasks:
+
+Build out the form structure in index.html where users input their details.
+
+Write the responsive design in css/style.css.
+
+Ensure the generated resume and portfolio sections look clean and professional.
+
+Team Member 3: Core JavaScript Developer
+
+Core Responsibilities: Handle the client-side logic and DOM manipulation.
+
+Technical Tasks:
+
+Write the core functions in js/app.js.
+
+Capture user input from the HTML forms and validate the data before sending it to the AI.
+
+Take the returned AI data and inject it dynamically back into the HTML to display the final resume/portfolio.
+
+Team Member 4: AI & API Integration Engineer
+
+Core Responsibilities: Manage the connection between the frontend and Google's Gemini API.
+
+Technical Tasks:
+
+Write the asynchronous fetch requests in js/geminiService.js.
+
+Design and optimize the system prompts to ensure the AI generates high-quality, professional resume bullet points.
+
+Handle API error states (e.g., if the user doesn't have an API key or the connection fails).
+
+Team Member 5: DevOps & Documentation Specialist
+
+Core Responsibilities: Manage the deployment and onboarding experience for the project.
+
+Technical Tasks:
+
+Maintain the README.md and .env.example files to ensure new developers can easily set up the project.
+
+Manage the repository's settings and deploy the final application using a static hosting service like GitHub Pages or Vercel.
+
+Research and select the best professional templates or layouts for the AI to follow.
 ## 📁 Project Structure
 
 ```text
