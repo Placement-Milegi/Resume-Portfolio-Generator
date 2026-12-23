@@ -1,0 +1,26 @@
+{
+  "name": "folio-studio-resume-portfolio-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Resume & Developer Portfolio Generator",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check server/profileSchema.js && node --check server/geminiProxy.js && node --check server/fileParser.js && node --check js/app.js && node --check js/geminiService.js",
+    "lint": "node --check server.js && node --check server/profileSchema.js && node --check server/geminiProxy.js && node --check server/fileParser.js && node --check js/app.js && node --check js/geminiService.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  }
+}

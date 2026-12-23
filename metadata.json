@@ -1,0 +1,7 @@
+{
+  "name": "Folio STUDIO — Resume & Portfolio Generator",
+  "description": "Transform resume files (PDF, DOCX, TXT, PNG, JPG) or bio text into an ATS resume and modern developer portfolio preview.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

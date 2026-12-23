@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OCR / temporary runtime artifacts
+*.traineddata
+tmp/
+temp/
+uploads/
+
+# Logs & diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun-debug.log*
+
+# Editor / OS / tooling artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/
+.verify_shots/
+.aistudio/
